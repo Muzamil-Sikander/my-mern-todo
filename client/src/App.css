@@ -1,0 +1,158 @@
+/* client/src/App.css */
+
+/* === Global Resets & Colors === */
+:root {
+  --bg-color: #eef6fc;       /* Very pale blue background */
+  --card-bg: #ffffff;        /* White for task cards */
+  --primary-blue: #4a90e2;   /* Nice sky blue for buttons/accents */
+  --dark-text: #334e68;      /* Dark blue-gray for text */
+  --muted-text: #829ab1;     /* Lighter gray for done tasks */
+  --danger-red: #e74c3c;     /* Softer red for delete */
+  --shadow: 0 4px 12px rgba(0,0,0,0.05); /* Soft shadow for cards */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--dark-text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding-top: 50px;
+}
+
+/* === Main Application Container === */
+.app-container {
+  background-color: var(--card-bg);
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(74, 144, 226, 0.15); /* Slight blue tint to shadow */
+  width: 100%;
+  max-width: 500px; /* Keeps it neat on large screens */
+  text-align: center;
+}
+
+h2 {
+  color: var(--primary-blue);
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+
+/* === The Input Form Area === */
+.create-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+input {
+  flex-grow: 1; /* Takes up available space */
+  padding: 12px 15px;
+  border: 2px solid #dae1e7;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+.btn-add {
+  padding: 12px 20px;
+  background-color: var(--primary-blue);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-add:hover {
+  background-color: #357abd;
+}
+
+/* === The Task List === */
+.task-container {
+  background-color: var(--card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.task-container:hover {
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  border-color: #e1e8ed;
+}
+
+.task-left {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  flex-grow: 1;
+}
+
+/* Numbering style */
+.task-number {
+    font-weight: bold;
+    color: var(--primary-blue);
+    margin-right: 12px;
+    min-width: 25px;
+}
+
+.checkbox-icon {
+    margin-right: 12px;
+    font-size: 1.3rem;
+    color: var(--primary-blue);
+}
+
+.task-text {
+    font-size: 1.1rem;
+}
+
+/* Completed state */
+.task-done {
+  text-decoration: line-through;
+  color: var(--muted-text);
+}
+
+
+/* Delete button styling */
+.btn-delete {
+  background-color: transparent;
+  color: var(--muted-text);
+  border: 2px solid #dae1e7;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.btn-delete:hover {
+  background-color: var(--danger-red);
+  border-color: var(--danger-red);
+  color: white;
+}
+
+.no-records {
+    color: var(--muted-text);
+    font-style: italic;
+    margin-top: 30px;
+}
