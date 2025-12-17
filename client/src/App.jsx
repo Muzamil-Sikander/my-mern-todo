@@ -9,7 +9,7 @@ function App() {
 
   // === READ (GET) ===
   useEffect(() => {
-    axios.get('http://localhost:5000/get')
+    axios.get('https://my-mern-todo-production.up.railway.app')
       .then(result => setTodos(result.data))
       .catch(err => console.log(err))
   }, [])
@@ -17,7 +17,7 @@ function App() {
   // === CREATE (POST) ===
   const handleAdd = () => {
     if(taskInput.trim() === "") return;
-    axios.post('http://localhost:5000/add', { task: taskInput })
+    axios.post('https://my-mern-todo-production.up.railway.app/add', { task: taskInput })
       .then(result => {
         setTodos([...todos, result.data]); 
         setTaskInput(""); 
@@ -27,7 +27,7 @@ function App() {
 
   // === UPDATE (PUT) ===
   const handleEdit = (id) => {
-    axios.put('http://localhost:5000/update/' + id)
+    axios.put('https://my-mern-todo-production.up.railway.app/update/' + id)
       .then(result => {
          const updatedList = todos.map(todo => {
             if(todo._id === id) {
@@ -42,7 +42,7 @@ function App() {
 
   // === DELETE ===
   const handleDelete = (id) => {
-    axios.delete('http://localhost:5000/delete/' + id)
+    axios.delete('hhttps://my-mern-todo-production.up.railway.app/delete/' + id)
       .then(result => {
         const updatedList = todos.filter(todo => todo._id !== id);
         setTodos(updatedList);
