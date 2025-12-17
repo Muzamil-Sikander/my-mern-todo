@@ -5,10 +5,16 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 
 const app = express();
-const PORT = 5000; // Our backend will run on localhost:5000
+// const PORT = 5000; // Our backend will run on localhost:5000
+const PORT = process.env.PORT || 5000; 
 
 // === Middleware (Helpers) ===
-app.use(cors()); // Allows frontend to connect
+// app.use(cors()); Allows frontend to connect
+
+app.use(cors({
+    origin: '*', // Allow any domain to connect (simplest for first deployment)
+    credentials: true
+}));
 app.use(express.json()); // Allows us to parse JSON data sent from frontend
 
 // === Database Connection ===
@@ -90,6 +96,9 @@ app.delete('/delete/:id', async (req, res) => {
 
 
 // === Start the Server ===
+// app.listen(PORT, () => {
+//     console.log(`✅ Server is running on port ${PORT}`);
+// });
 app.listen(PORT, () => {
     console.log(`✅ Server is running on port ${PORT}`);
 });
